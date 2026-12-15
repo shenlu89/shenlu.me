@@ -1,0 +1,206 @@
+---
+title: Understanding Side Effect Imports
+date: "2026-12-15"
+---
+
+# Understanding Side-Effect Imports
+
+There is a line of JavaScript that makes people pause:
+
+```js
+import "./registerX.js";
+```
+
+It does not bind a name. It does not call a function. It looks useless.
+
+And yet, in many codebases, this line is what makes the runtime work.
+
+A **side-effect import** means: import a module not because you need one of its exports, but because you want its top-level code to run.
+
+## The Smallest Useful Example
+
+```js
+// registry.js
+export const registry = {};
+```
+
+```js
+// registerX.js
+import { registry } from "./registry.js";
+
+registry.x = createX;
+```
+
+```js
+// entry.js
+import "./registerX.js";
+```
+
+```js
+// consumer.js
+import { registry } from "./registry.js";
+
+registry.x(...);
+```
+
+That is the pattern:
+
+- a shared registry
+- a module that registers something
+- an entry file that triggers registration
+- a consumer that reads the registered value later
+
+## What the Import Is Really Doing
+
+In ES modules, importing a file runs its top-level code.
+
+So this:
+
+```js
+import "./registerX.js";
+```
+
+really means:
+
+> Load this module, run its setup code, and keep whatever shared state it initializes.
+
+That is why the import matters even though it does not assign a variable.
+
+## The Step People Often Miss
+
+This pattern does not work with just a registerer and a consumer. Something still has to load the registerer first.
+
+```js
+// registry.js
+export const registry = {};
+```
+
+```js
+// a.js
+import { registry } from "./registry.js";
+
+registry.foo = 123;
+```
+
+```js
+// b.js
+import { registry } from "./registry.js";
+
+export function useFoo() {
+    return registry.foo;
+}
+```
+
+```js
+// entry.js
+import "./a.js";
+import { useFoo } from "./b.js";
+
+console.log(useFoo()); // 123
+```
+
+The entry file is what guarantees setup happens before use.
+
+## Why Not Just Import the Real Implementation?
+
+Sometimes you should. If there is only one implementation and nothing is optional, a direct import is often simpler.
+
+But this pattern helps when you want:
+
+- optional capabilities
+- multiple entry points
+- pluggable behavior
+- cleaner separation between setup and usage
+
+It lets the entry point decide what the runtime includes, while the consumer stays focused on using whatever is available.
+
+## Why It Pairs So Well With Lazy Loading
+
+This pattern becomes especially useful when registration installs a lazy factory instead of the real implementation.
+
+```js
+// registerX.js
+import { registry } from "./registry.js";
+
+registry.x = async (...args) => {
+    const { createX } = await import("./x.js");
+    return createX(...args);
+};
+```
+
+Now the runtime knows how to provide `x`, but the heavy implementation is only loaded when someone actually asks for it.
+
+That is the nice part:
+
+- register support up front
+- load the real code later
+
+## Is This Just Hidden Global State?
+
+Not exactly.
+
+```js
+// registry.js
+export const registry = {};
+```
+
+`registry` is not a language-level global like `window.registry`.
+
+It is a shared exported object. Any module that imports it gets the same object reference, which is why mutations are visible across modules.
+
+So the better mental model is:
+
+> a shared module-level singleton
+
+## When This Pattern Fits
+
+Side-effect imports are a good fit when:
+
+- a runtime has optional features
+- different entry points assemble different feature sets
+- lazy loading matters
+- the codebase has a clear setup convention
+
+They are a bad fit when:
+
+- there is only one fixed implementation
+- the setup is too hidden to reason about
+- a direct import would be simpler and clearer
+
+## A Quick Way to Read This Pattern
+
+When you see this:
+
+```js
+import "./registerX.js";
+```
+
+ask:
+
+1. Where is the shared registry?
+2. Which module writes into it?
+3. Which entry module triggers that setup?
+4. Which consumer reads from it later?
+
+Once you find those four pieces, the pattern usually stops feeling strange.
+
+## The Real Value
+
+At its best, a side-effect import is not a trick. It is a small assembly step.
+
+It separates:
+
+- shared capability storage
+- setup modules
+- entry-point assembly
+- runtime usage
+
+That gives a system room to grow. Optional features stay optional. Heavy code can be loaded later. Consumers do not need to know every implementation detail.
+
+And all of that can start from one tiny line:
+
+```js
+import "./registerX.js";
+```
+
+It may not import a value. But it may be the line that turns a pile of modules into a working runtime.
