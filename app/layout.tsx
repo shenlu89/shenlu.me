@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { ThemeProvider } from "next-themes";
 import Footer from "@/components/footer";
-import { GenomeWakeBackground } from "@/components/GenomeWakeBackground";
+import { GenomeWakeBackground } from "@/components/genome-wake-background";
 import Header from "@/components/header";
 import { HomePage } from "@/data/meta-data";
 import LocalFont from "@/lib/local-font";

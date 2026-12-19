@@ -17,7 +17,7 @@ import {
 	type HeroWakeCell,
 	packGenomeCells,
 	smoothstep,
-} from "@/lib/heroWake";
+} from "@/lib/hero-wake";
 
 export function getWakePalette(theme: string): {
 	baseFill: string;
