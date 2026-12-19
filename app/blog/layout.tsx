@@ -1,15 +1,15 @@
-import { Metadata } from 'next'
-import { ReactNode } from 'react'
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: 'Blog',
-  description: 'My thoughts on software development and more.'
-}
+	title: "Blog",
+	description: "My thoughts on software development and more.",
+};
 
 export default async function BlogLayout({
-  children
+	children,
 }: {
-  children: ReactNode
+	children: ReactNode;
 }) {
-  return <>{children}</>
+	return <>{children}</>;
 }

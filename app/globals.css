@@ -73,7 +73,7 @@ button {
 
     code {
       @apply overflow-hidden;
-      white-space: pre-wrap !important;
+      white-space: pre-wrap;
     }
 
     button {
@@ -191,4 +191,49 @@ table td {
 .CR {
   background: #c33;
   color: #fcc;
+}
+.content-readability-mask {
+  background: radial-gradient(
+    ellipse 100% 100% at 50% 50%,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.56) 40%,
+    rgba(255, 255, 255, 0.44) 66%,
+    rgba(255, 255, 255, 0.28) 86%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+}
+
+.dark .content-readability-mask {
+  background: radial-gradient(
+    ellipse 100% 100% at 50% 50%,
+    rgba(2, 6, 23, 0.6) 0%,
+    rgba(2, 6, 23, 0.54) 40%,
+    rgba(2, 6, 23, 0.42) 66%,
+    rgba(2, 6, 23, 0.26) 86%,
+    rgba(2, 6, 23, 0.12) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .content-readability-mask {
+    background: radial-gradient(
+      ellipse 100% 100% at 50% 50%,
+      rgba(255, 255, 255, 0.64) 0%,
+      rgba(255, 255, 255, 0.58) 38%,
+      rgba(255, 255, 255, 0.48) 62%,
+      rgba(255, 255, 255, 0.34) 82%,
+      rgba(255, 255, 255, 0.2) 100%
+    );
+  }
+
+  .dark .content-readability-mask {
+    background: radial-gradient(
+      ellipse 100% 100% at 50% 50%,
+      rgba(2, 6, 23, 0.62) 0%,
+      rgba(2, 6, 23, 0.56) 38%,
+      rgba(2, 6, 23, 0.46) 62%,
+      rgba(2, 6, 23, 0.32) 82%,
+      rgba(2, 6, 23, 0.18) 100%
+    );
+  }
 }
