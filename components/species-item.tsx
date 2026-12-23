@@ -22,20 +22,20 @@ const SpeciesItem = async () => {
 	} = await res.json();
 
 	return (
-		<div className="flex flex-col bg-slate-100 border border-slate-200 p-4 space-y-4 relative text-slate-600 items-center rounded w-full">
+		<div className="flex flex-col bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-4 relative text-slate-600 dark:text-slate-400 items-center rounded w-full">
 			<div className="flex space-x-4 justify-between w-full">
 				<div className="flex flex-col space-y-2 text-sm no-wrap truncate">
 					<div className="flex space-x-1">
 						<span className="hidden md:flex">Taxonomy ID:</span>
 						<span className="md:hidden flex">#</span>
-						<span className="text-black">{id}</span>
+						<span className="text-black dark:text-white">{id}</span>
 					</div>
 					<Link
 						href={IUCN_RED_LIST_URI + scientific_name?.replace(/\s/g, "%20")}
 						className="flex space-x-1 "
 					>
 						<span className="hidden md:flex">Common Name:</span>
-						<span className="text-black font-extrabold hover:text-red-600">
+						<span className="text-black dark:text-white font-extrabold hover:text-red-600 dark:hover:text-red-400">
 							{common_name}
 						</span>
 					</Link>
@@ -44,7 +44,7 @@ const SpeciesItem = async () => {
 						className="flex space-x-1"
 					>
 						<span className="hidden md:flex">Scientific Name:</span>
-						<span className="text-black font-bold hover:text-red-600">
+						<span className="text-black dark:text-white font-bold hover:text-red-600 dark:hover:text-red-400">
 							{scientific_name}
 						</span>
 					</Link>
@@ -53,7 +53,7 @@ const SpeciesItem = async () => {
 						className="flex space-x-1 "
 					>
 						<span className="hidden md:flex">Country:</span>
-						<span className="text-black font-bold hover:text-red-600">{`${iso_code?.length === 2 ? getUnicodeFlagIcon(iso_code) : ""} ${COUNTRY_NAME.get(iso_code)}`}</span>
+						<span className="text-black dark:text-white font-bold hover:text-red-600 dark:hover:text-red-400">{`${iso_code?.length === 2 ? getUnicodeFlagIcon(iso_code) : ""} ${COUNTRY_NAME.get(iso_code)}`}</span>
 					</Link>
 				</div>
 				<Link href={WIKI_URI + scientific_name?.replace(/\s/g, "_")}>
@@ -72,7 +72,7 @@ const SpeciesItem = async () => {
 					{conservation_status}
 				</Link>
 			</div>
-			<hr className="border w-full border-t-slate-200 border-x-0 border-b-0" />
+			<hr className="border w-full border-t-slate-200 dark:border-t-slate-800 border-x-0 border-b-0" />
 			<div className="flex justify-between w-full">
 				<div className="flex flex-col space-y-2">
 					<Link
@@ -87,7 +87,7 @@ const SpeciesItem = async () => {
 							alt="Amazing Endemic Species"
 							priority
 						/>
-						<div className="font-extrabold text-black text-lg">
+						<div className="font-extrabold text-black dark:text-white text-lg">
 							Amazing Endemic Species
 						</div>
 					</Link>
@@ -96,7 +96,7 @@ const SpeciesItem = async () => {
 						application.
 					</span>
 				</div>
-				<div>
+				<div className="dark:bg-white dark:p-1 dark:rounded">
 					<Image
 						width={64}
 						height={64}
