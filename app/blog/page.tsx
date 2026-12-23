@@ -74,7 +74,7 @@ export default function Blog() {
 				{filteredBlogPosts.map((post: any) => (
 					<li
 						key={post.slug}
-						className="flex flex-col w-full bg-white dark:bg-slate-900 border border-slate-200 hover:bg-slate-50 rounded p-4 mb-4 dark:border-slate-700 hover:shadow-sm dark:hover:shadow-sm dark:hover:bg-slate-800 transition-colors"
+						className="flex flex-col w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 hover:bg-slate-100 rounded p-4 mb-4 dark:border-slate-700 hover:shadow-sm dark:hover:shadow-sm dark:hover:bg-slate-800"
 					>
 						<Link href={`/blog/${post.slug}`}>
 							<span className="font-bold">{post.title}</span>
